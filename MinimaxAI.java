@@ -21,11 +21,8 @@ public class MinimaxAI {
                 for (int col = 0; col < 3; col++) {
                     if (board[row][col] == ' ') {
                         board[row][col] = aiSymbol;
-
                         int score = minimax(board, depth + 1, false);
-
                         board[row][col] = ' ';
-
                         if (score > bestScore) {
                             bestScore = score;
                         }
