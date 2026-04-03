@@ -2,6 +2,11 @@
  * COMP 2080 - Data Structures and Algorithms
  * Project: Tic-Tac-Toe
  * Group 40
+ * Authors:
+ *    Mohamed Amine OUATAR - 101579629
+ *    Kalid Ali  - 101577665
+ *    Joshua Zaakir - 101578900
+ *    Phillip Onofua - 101489064
  *
  * This class basically controls the entire game flow.
  * It connects everything together:
