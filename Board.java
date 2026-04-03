@@ -102,6 +102,10 @@ public class Board {
         return board;
     }
 
+    public int getSize() {
+        return SIZE;
+    }
+
     /**
      * Detects terminal state (Draw). O(n^2) -> O(1).
      */
