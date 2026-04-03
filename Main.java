@@ -1,12 +1,13 @@
+
 /**
  * COMP 2080 - Data Structures and Algorithms
  * Project: Tic-Tac-Toe
  * Group 40
  * Authors:
- *    Mohamed Amine OUATAR - 101579629
- *    Kalid Ali  - 101577665
- *    Joshua Zaakir - 101578900
- *    Phillip Onofua - 101489064
+ * Mohamed Amine OUATAR - 101579629
+ * Kalid Ali  - 101577665
+ * Joshua Zaakir - 101578900
+ * Phillip Onofua - 101489064
  *
  * This class basically controls the entire game flow.
  * It connects everything together:
@@ -157,6 +158,9 @@ public class Main {
         char humanSymbol = chooseSymbol(humanName);
         char aiSymbol = (humanSymbol == 'X') ? 'O' : 'X';
 
+        // Initialize the dedicated AI logic class
+        MinimaxAI aiAssistant = new MinimaxAI(aiSymbol, humanSymbol);
+
         System.out.println(humanName + " is " + humanSymbol);
         System.out.println("Computer is " + aiSymbol);
         System.out.println("Player X always goes first.");
@@ -180,7 +184,8 @@ public class Main {
                 // AI turn (uses minimax)
                 System.out.println("\nComputer's turn (" + aiSymbol + ")...");
 
-                int[] bestMove = findBestMove(board, aiSymbol, humanSymbol);
+                // Updated to use the MinimaxAI class findBestMove method
+                int[] bestMove = aiAssistant.findBestMove(board);
 
                 board.makeMove(bestMove[0], bestMove[1], aiSymbol);
 
@@ -262,119 +267,6 @@ public class Main {
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a number.");
             }
-        }
-    }
-
-    /**
-     * Finds the best move for the AI using minimax.
-     * It tries every possible move and picks the one with the highest score.
-     */
-    private static int[] findBestMove(Board board, char aiSymbol, char humanSymbol) {
-        int bestScore = Integer.MIN_VALUE;
-        int[] bestMove = new int[]{-1, -1};
-
-        char[][] currentBoard = board.getBoard();
-
-        // Try every empty cell
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-
-                if (currentBoard[row][col] == ' ') {
-
-                    // Try the move
-                    board.makeMove(row, col, aiSymbol);
-
-                    // Evaluate it using minimax
-                    int score = minimax(board, 0, false, aiSymbol, humanSymbol);
-
-                    // Undo move
-                    board.undoMove(row, col);
-
-                    // Keep track of best score
-                    if (score > bestScore) {
-                        bestScore = score;
-                        bestMove[0] = row;
-                        bestMove[1] = col;
-                    }
-                }
-            }
-        }
-
-        return bestMove;
-    }
-
-    /**
-     * Core minimax algorithm (recursive).
-     *
-     * - AI tries to maximize score
-     * - Human tries to minimize score
-     *
-     * depth is used to slightly prioritize faster wins / slower losses
-     */
-    private static int minimax(Board board, int depth, boolean isMaximizing, char aiSymbol, char humanSymbol) {
-
-        // Check terminal states (win/loss/draw)
-        char winner = board.checkWinner();
-
-        if (winner == aiSymbol) {
-            return 10 - depth;
-        }
-
-        if (winner == humanSymbol) {
-            return depth - 10;
-        }
-
-        if (board.isFull()) {
-            return 0; // draw
-        }
-
-        char[][] currentBoard = board.getBoard();
-
-        // AI's turn (maximize score)
-        if (isMaximizing) {
-            int bestScore = Integer.MIN_VALUE;
-
-            for (int row = 0; row < 3; row++) {
-                for (int col = 0; col < 3; col++) {
-
-                    if (currentBoard[row][col] == ' ') {
-                        board.makeMove(row, col, aiSymbol);
-
-                        int score = minimax(board, depth + 1, false, aiSymbol, humanSymbol);
-
-                        board.undoMove(row, col);
-
-                        if (score > bestScore) {
-                            bestScore = score;
-                        }
-                    }
-                }
-            }
-
-            return bestScore;
-
-        } else {
-            // Human's turn (minimize score)
-            int bestScore = Integer.MAX_VALUE;
-
-            for (int row = 0; row < 3; row++) {
-                for (int col = 0; col < 3; col++) {
-
-                    if (currentBoard[row][col] == ' ') {
-                        board.makeMove(row, col, humanSymbol);
-
-                        int score = minimax(board, depth + 1, true, aiSymbol, humanSymbol);
-
-                        board.undoMove(row, col);
-
-                        if (score < bestScore) {
-                            bestScore = score;
-                        }
-                    }
-                }
-            }
-
-            return bestScore;
         }
     }
 }
